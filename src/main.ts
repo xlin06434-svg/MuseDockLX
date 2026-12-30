@@ -22398,6 +22398,7 @@ function render(): void {
   const preservedInputIds = new Set([
     "modal-alias-input",
     "modal-group-input",
+    "modal-account-note-input",
     "acc-group-mgr-search",
     "acc-group-mgr-target",
     "modal-proxy-input",
