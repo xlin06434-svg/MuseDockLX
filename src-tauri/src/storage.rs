@@ -4981,4 +4981,36 @@ mod tests {
       CURRENT_TELEMETRY_CONSENT_VERSION
     );
   }
+
+  #[test]
+  fn account_note_is_backward_compatible_and_persisted() {
+    let legacy = serde_json::json!({
+      "version": STORE_VERSION,
+      "accounts": [{
+        "providerId": "muse",
+        "uuid": "00000000-0000-4000-8000-000000000101",
+        "alias": "legacy account"
+      }]
+    });
+    let (legacy_store, _) = migrate_from_value(legacy).expect("migrate account without note");
+    assert_eq!(legacy_store.accounts[0].note, None);
+
+    let with_note = serde_json::json!({
+      "version": STORE_VERSION,
+      "accounts": [{
+        "providerId": "muse",
+        "uuid": "00000000-0000-4000-8000-000000000102",
+        "alias": "primary",
+        "note": "Main Muse account"
+      }]
+    });
+    let (store, _) = migrate_from_value(with_note).expect("migrate account note");
+    assert_eq!(store.accounts[0].note.as_deref(), Some("Main Muse account"));
+
+    let encoded = serde_json::to_value(&store.accounts[0]).expect("serialize account note");
+    let decoded: super::super::AccountRecord =
+      serde_json::from_value(encoded).expect("deserialize account note");
+    assert_eq!(decoded.note.as_deref(), Some("Main Muse account"));
+  }
+
 }
