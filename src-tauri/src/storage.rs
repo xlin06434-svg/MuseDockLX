@@ -2402,6 +2402,12 @@ fn migrate_from_value(root: impl std::borrow::Borrow<Value>) -> Result<(Accounts
         .or_else(|| item_obj.get("group_name"))
         .and_then(|v| v.as_str())
         .and_then(normalize_account_group_name);
+      let note = item_obj
+        .get("note")
+        .and_then(|v| v.as_str())
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+        .map(|s| s.chars().take(500).collect::<String>());
       let video_quota_cooldown_until_ms = item_obj
         .get("videoQuotaCooldownUntilMs")
         .or_else(|| item_obj.get("video_quota_cooldown_until_ms"))
@@ -2451,6 +2457,7 @@ fn migrate_from_value(root: impl std::borrow::Borrow<Value>) -> Result<(Accounts
         alias,
         account_email,
         group_name,
+        note,
         created_at_ms,
         auto_alias,
         proxy_url,
