@@ -14754,6 +14754,10 @@ function renderModal(state: ManagerSnapshot, provider: ProviderInfo): string {
           <label class="modal-desc" for="modal-group-input">${isBatch ? tHtml("批量默认分组（可选）") : tHtml("账号分组（可选，留空为未分组）")}</label>
           <input id="modal-group-input" class="modal-input" maxlength="32" list="modal-group-datalist" placeholder="${tHtml("例如：主力号、工作、客户 A")}" value="${escapeHtml(modal.groupDraft ?? "")}" autocomplete="off" ${saving ? "disabled" : ""} />
           <datalist id="modal-group-datalist">${collectAllAccountGroupNames(state).map((g) => `<option value="${escapeHtml(g)}"></option>`).join("")}</datalist>
+          ${!creating ? `
+            <label class="modal-desc" for="modal-account-note-input">${tHtml("账号备注（仅用于自己识别，不影响登录）")}</label>
+            <textarea id="modal-account-note-input" class="modal-input" rows="3" maxlength="500" placeholder="${tHtml("例如：主账号、备用账号或用途说明")}" ${saving ? "disabled" : ""}>${escapeHtml(accountModal.noteDraft ?? "")}</textarea>
+          ` : ""}
           ${supportsProxy ? `
             ${pools.length > 0 ? `
               <label class="modal-desc" for="modal-proxy-pool-select">${tHtml("代理方式（绑定代理池或使用独立代理）")}</label>
