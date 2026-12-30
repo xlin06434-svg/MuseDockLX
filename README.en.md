@@ -2,7 +2,7 @@
 
 [简体中文](README.md) | **English**
 
- > **Upstream project**: [Multi-Agent Account Manager](https://github.com/ldjx7/multi-agent-account-manager). MuseDockLX is an independent fork; use this repository for project-specific releases and service information.
+> **Upstream project**: [Multi-Agent Account Manager](https://github.com/ldjx7/multi-agent-account-manager). MuseDockLX is an independent fork; use this repository for project-specific releases and service information.
 
 [Quick Start](#3-minute-quick-start) · [Features](#key-features) · [Screenshots](#screenshots) · [Download](#download--installation) · [Development](#local-development)
 
@@ -14,11 +14,10 @@
 
 ## 3-Minute Quick Start
 
-1. **Install & launch**: Download from [Releases](https://github.com/ldjx7/multi-agent-account-manager/releases). On macOS, drag to `/Applications` and run `xattr -rd com.apple.quarantine /Applications/叠号.app` if blocked; on Windows, click **More info → Run anyway**.
+1. **Install & launch**: MuseDockLX installers have not yet been published or validated. Do not substitute upstream Multi-Agent Account Manager installers.
 2. **Add your first account**: Pick a platform on the left → click **+ Add** to sign in. If Google sign-in is blocked, export cookies from Chrome and paste them in.
 3. **Explore as needed**: Use **Proxy Pool** for separate exit IPs, **QR Sync** for mobile, or **Group Chat** to coordinate multiple AIs.
 
-> Step-by-step illustrated walkthroughs live at **[diehao.ldjx7.qzz.io/guide](https://diehao.ldjx7.qzz.io/guide)**.
 
 ## Supported Platforms
 
