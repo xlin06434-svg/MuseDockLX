@@ -544,6 +544,7 @@ export interface AccountRecord {
   alias: string;
   accountEmail?: string | null;
   groupName?: string | null;
+  note?: string | null;
   createdAtMs: number;
   autoAlias: boolean;
   proxyUrl: string | null;
