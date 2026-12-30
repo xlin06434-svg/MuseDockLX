@@ -84,6 +84,7 @@ impl SessionManager {
     raw_proxy_relay_url: Option<&str>,
     proxy_skip_system_proxy: Option<bool>,
     raw_group_name: Option<&str>,
+    raw_note: Option<&str>,
   ) -> Result<ManagerSnapshot, String> {
     let (snap_opt, _, _, _) = self
       .add_account_core(
@@ -312,6 +313,7 @@ impl SessionManager {
         alias,
         account_email: None,
         group_name,
+        note: None,
         created_at_ms: now_ms(),
         auto_alias,
         proxy_url,
@@ -1524,6 +1526,14 @@ impl SessionManager {
     }
     if let Some(raw_group) = raw_group_name {
       updated.group_name = crate::storage::normalize_account_group_name(raw_group);
+    }
+    if let Some(raw_note) = raw_note {
+      let trimmed = raw_note.trim();
+      updated.note = if trimmed.is_empty() {
+        None
+      } else {
+        Some(trimmed.chars().take(500).collect())
+      };
     }
     let proxy_changed = updated.proxy_url != locked.store.accounts[index].proxy_url
       || updated.proxy_via_relay != locked.store.accounts[index].proxy_via_relay
