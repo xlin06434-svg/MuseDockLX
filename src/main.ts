@@ -319,6 +319,7 @@ type AccountDraft = {
   proxyPoolNodeIdDraft: string;
   timezoneDraft: string;
   groupDraft?: string;
+  noteDraft?: string;
   cookieDraft?: string;
   cookieImporting?: boolean;
   batchMode?: boolean;
@@ -35048,7 +35049,7 @@ function bindEvents(state: ManagerSnapshot, provider: ProviderInfo): void {
 
   document
     .querySelectorAll<HTMLInputElement>(
-      "#modal-alias-input, #modal-group-input, #modal-proxy-input, #modal-timezone-input, #modal-shortcut-input, #modal-group-name-input"
+      "#modal-alias-input, #modal-group-input, #modal-account-note-input, #modal-proxy-input, #modal-timezone-input, #modal-shortcut-input, #modal-group-name-input"
     )
     .forEach((input) => {
       input.addEventListener("input", () => {
@@ -35061,6 +35062,8 @@ function bindEvents(state: ManagerSnapshot, provider: ProviderInfo): void {
             modal.timezoneDraft = input.value;
           } else if (input.id === "modal-group-input") {
             modal.groupDraft = input.value;
+          } else if (input.id === "modal-account-note-input") {
+            modal.noteDraft = input.value;
           } else {
             modal.draft = input.value;
           }
