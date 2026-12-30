@@ -8,6 +8,7 @@
       alias: alias.to_string(),
       account_email: None,
       group_name: None,
+      note: None,
       created_at_ms: 1,
       auto_alias: false,
       proxy_url: None,
