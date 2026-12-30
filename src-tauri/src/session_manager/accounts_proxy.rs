@@ -1431,6 +1431,7 @@ impl SessionManager {
       && raw_timezone.is_none()
       && raw_proxy_pool_id.is_none()
       && raw_group_name.is_none()
+       && raw_note.is_none()
       && (raw_proxy_url.is_none() || !platform::SUPPORTS_ACCOUNT_PROXY)
     {
       return Err("账号别名不能为空".to_string());
