@@ -1,4 +1,4 @@
-# 叠号（Multi-Agent Account Manager）
+# MuseDockLX（基于 Multi-Agent Account Manager）
 
 **简体中文** | [English](README.en.md)
 
@@ -75,7 +75,7 @@
 
 ---
 
-**叠号**是一款基于 Tauri 2 构建的跨平台 AI 多账号工作台（macOS / Windows / Android / iOS）。把多个平台的 AI 账号装进同一个应用，各自独立登录、互不串号，还能拉群协作、独立分 IP、同步到手机。
+**MuseDockLX** 是基于开源项目 Multi-Agent Account Manager 改造的跨平台 AI 多账号工作台（macOS / Windows / Android / iOS）。把多个平台的 AI 账号装进同一个应用，各自独立登录、互不串号，还能拉群协作、独立分 IP、同步到手机。
 
 ## 3 分钟快速开始
 
