@@ -1,8 +1,8 @@
 {
-  "name": "multi-agent-account-manager",
+  "name": "musedocklx",
   "private": true,
   "version": "0.10.0",
-  "homepage": "https://diehao.ldjx7.qzz.io",
+  "homepage": "https://github.com/xlin06434-svg/MuseDockLX",
   "type": "module",
   "scripts": {
     "dev": "vite",
