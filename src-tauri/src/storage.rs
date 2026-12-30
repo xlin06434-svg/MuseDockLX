@@ -1075,7 +1075,7 @@ pub struct AccountRecord {
   pub group_name: Option<String>,
   #[serde(default, skip_serializing_if = "Option::is_none")]
   pub note: Option<String>,
-  pub created_at_ms: u64;
+  pub created_at_ms: u64,
   #[serde(default)]
   pub auto_alias: bool,
   #[serde(default)]
