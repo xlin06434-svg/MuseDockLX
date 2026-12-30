@@ -108,6 +108,7 @@ async fn add_account(
   proxy_relay_url: Option<String>,
   proxy_skip_system_proxy: Option<bool>,
   group_name: Option<String>,
+  note: Option<String>,
 ) -> Result<ManagerSnapshot, String> {
   mgr
     .add_account(
