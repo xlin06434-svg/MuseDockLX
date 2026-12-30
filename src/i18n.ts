@@ -30,7 +30,7 @@ function loadLanguage(): AppLanguage {
 
 let language = loadLanguage();
 document.documentElement.lang = language;
-document.title = language === "en" ? "Diehao · AI Account Manager" : "叠号";
+document.title = language === "en" ? "MuseDockLX · AI Account Manager" : "MuseDockLX";
 
 export function getLanguage(): AppLanguage {
   return language;
@@ -40,7 +40,7 @@ export function setLanguage(next: AppLanguage): void {
   const normalized = resolveAppLanguage(next);
   language = normalized;
   document.documentElement.lang = normalized;
-  document.title = normalized === "en" ? "Diehao · AI Account Manager" : "叠号";
+  document.title = normalized === "en" ? "MuseDockLX · AI Account Manager" : "MuseDockLX";
   try {
     localStorage.setItem(LANGUAGE_STORAGE_KEY, normalized);
   } catch {
