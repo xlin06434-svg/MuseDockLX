@@ -1,81 +1,16 @@
-# Multi-Agent Account Manager (Diehao)
+# MuseDockLX
 
 [简体中文](README.md) | **English**
 
-[![Website](https://img.shields.io/badge/Website-diehao.ldjx7.qzz.io-1556e8?style=flat-square)](https://diehao.ldjx7.qzz.io)
-[![Guide](https://img.shields.io/badge/Guide-Visual%20Handbook-0ea5e9?style=flat-square)](https://diehao.ldjx7.qzz.io/guide)
-[![Release](https://img.shields.io/github/v/release/ldjx7/multi-agent-account-manager?style=flat-square&label=Release)](https://github.com/ldjx7/multi-agent-account-manager/releases)
-[![Platforms](https://img.shields.io/badge/Platforms-macOS%20%7C%20Windows%20%7C%20Android%20%7C%20iOS-2ea44f?style=flat-square)](#download--installation)
-[![X](https://img.shields.io/badge/X-@ldjx__7-000000?style=flat-square&logo=x&logoColor=white)](https://x.com/ldjx_7)
-[![License](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square)](LICENSE)
-[![LINUX DO](https://img.shields.io/badge/Community-LINUX%20DO-0064e0?style=flat-square)](https://linux.do/)
-
-> **Website**: [diehao.ldjx7.qzz.io](https://diehao.ldjx7.qzz.io) | **Visual Guide**: [diehao.ldjx7.qzz.io/guide](https://diehao.ldjx7.qzz.io/guide) | **Telegram**: [Join](https://t.me/+MvesIGdQFGxiODk9) | **QQ Group 3**: **`1138663613`**
+ > **Upstream project**: [Multi-Agent Account Manager](https://github.com/ldjx7/multi-agent-account-manager). MuseDockLX is an independent fork; use this repository for project-specific releases and service information.
 
 [Quick Start](#3-minute-quick-start) · [Features](#key-features) · [Screenshots](#screenshots) · [Download](#download--installation) · [Development](#local-development)
 
-<!-- SPONSORS:START -->
-## Sponsors
 
-> Sponsored by third parties. Diehao is not affiliated with or liable for these services.
-
-<table>
-  <tr>
-    <td align="center" width="410">
-      <a href="https://api.diehao.top/r/sp/yund_pro?src=readme" target="_blank" rel="noopener noreferrer"><img src="https://api.diehao.top/sponsors/yund-poster-wide.jpg?v=20261222" alt="YunD.Pro 云巅" width="360" /></a><br />
-      <a href="https://api.diehao.top/r/sp/yund_pro?src=readme" target="_blank" rel="noopener noreferrer"><strong>YunD.Pro 云巅</strong></a> <code>批发低至1元</code> · <a href="https://api.diehao.top/r/sp/yund_pro?src=readme" target="_blank" rel="noopener noreferrer">Visit ↗</a><br /><sub>叠号专属 Muse CK 号一键导入，AI 订阅代充 · 成品号 · 邮箱</sub>
-    </td>
-    <td align="center" width="410">
-      <a href="https://api.diehao.top/r/sp/pepeip?src=readme" target="_blank" rel="noopener noreferrer"><img src="https://api.diehao.top/sponsors/pepeip-poster-wide.jpg?v=20261222e" alt="PepeIP" width="360" /></a><br />
-      <a href="https://api.diehao.top/r/sp/pepeip?src=readme" target="_blank" rel="noopener noreferrer"><strong>PepeIP</strong></a> <code>赞助商</code> · <a href="https://api.diehao.top/r/sp/pepeip?src=readme" target="_blank" rel="noopener noreferrer">Visit ↗</a><br /><sub>海外原生静态住宅 IP 与跨境业务服务器资源，适用于跨境电商与海外业务环境</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="410">
-      <a href="https://api.diehao.top/r/sp/proxylane?src=readme" target="_blank" rel="noopener noreferrer"><img src="https://api.diehao.top/sponsors/proxylane-readme-en.png?v=20261224" alt="ProxyLane" width="360" /></a><br />
-      <a href="https://api.diehao.top/r/sp/proxylane?src=readme" target="_blank" rel="noopener noreferrer"><strong>ProxyLane</strong></a> <code>7 折优惠</code> · <a href="https://api.diehao.top/r/sp/proxylane?src=readme" target="_blank" rel="noopener noreferrer">Visit ↗</a><br /><sub>One static home IP per account in 20+ countries: dedicated, the same IP for the whole term, unlimited traffic, HTTP and SOCKS5. Also residential pools in 195 countries with {session} sticky sessions up to 72 hours, 98.7% of IPs rated low risk by Scamalytics. Use code DIEHAO30 for 30% off, one use per account.</sub>
-    </td>
-    <td align="center" width="410">
-      <a href="https://api.diehao.top/r/sp/tankproxy?src=readme" target="_blank" rel="noopener noreferrer"><img src="https://api.diehao.top/sponsors/tankproxy-readme-en.jpg?v=20261228" alt="TankProxy" width="360" /></a><br />
-      <a href="https://api.diehao.top/r/sp/tankproxy?src=readme" target="_blank" rel="noopener noreferrer"><strong>TankProxy</strong></a> <code>免费测试</code> · <a href="https://api.diehao.top/r/sp/tankproxy?src=readme" target="_blank" rel="noopener noreferrer">Visit ↗</a><br /><sub>Native residential static IPs with dual-ISP lines and full protocol support (HTTP / SOCKS5 / SS / WG). Enterprise customization and free trial available.</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="410">
-      <a href="https://api.diehao.top/r/sp/ylcove?src=readme" target="_blank" rel="noopener noreferrer"><img src="https://api.diehao.top/sponsors/ylcove-readme-en.jpg?v=20261229" alt="Ylcove 依鹿云" width="360" /></a><br />
-      <a href="https://api.diehao.top/r/sp/ylcove?src=readme" target="_blank" rel="noopener noreferrer"><strong>Ylcove 依鹿云</strong></a> <code>9折 ¥18/月起</code> · <a href="https://api.diehao.top/r/sp/ylcove?src=readme" target="_blank" rel="noopener noreferrer">Visit ↗</a><br /><sub>Let ideas grow. Cloud VPS and global deployment resources for AI Agents, websites, sync servers, and automation projects. From ¥20/mo — 10% off for Diehao users (¥18/mo) with code 96YQ4594.</sub>
-    </td>
-    <td width="410"></td>
-  </tr>
-</table>
-<!-- SPONSORS:END -->
-
-## Join the Community
-
-<table>
-  <tr>
-    <td align="center"><img src="public/community-qr-2.jpg" alt="QQ Group 3 QR Code" width="170" /><br/><sub><b>QQ Group 3</b><br/><code>1138663613</code></sub></td>
-    <td align="center"><img src="public/community-wechat-qr-2.jpg" alt="WeChat Group 4 QR Code" width="170" /><br/><sub><b>WeChat Group 4</b><br/>Scan to join</sub></td>
-    <td align="center"><img src="public/community-qr.jpg" alt="Author QQ QR Code" width="170" /><br/><sub><b>Author QQ</b><br/><code>550964438</code></sub></td>
-    <td align="center"><img src="public/community-wechat-qr.jpg" alt="Author WeChat QR Code" width="170" /><br/><sub><b>Author WeChat</b><br/>Personal contact</sub></td>
-  </tr>
-</table>
-
-> Bug reports, feature requests & workflows | [Telegram](https://t.me/+MvesIGdQFGxiODk9) · [X (`@ldjx_7`)](https://x.com/ldjx_7)
-
-## Token Sponsor
-
-If Diehao saves you time, feel free to sponsor a few AI tokens ☕ (free & open source, completely optional!).
-
-<p>
-  <img src="public/sponsor-wechat.jpg" alt="WeChat Pay QR Code" width="170" />
-  <img src="public/sponsor-alipay.jpg" alt="Alipay QR Code" width="170" />
-  <img src="public/sponsor-binance.png" alt="Binance Pay QR Code" width="170" />
-</p>
 
 ---
 
-**Diehao** is a cross-platform AI multi-account workbench built with Tauri 2 (macOS / Windows / Android / iOS). Keep multiple accounts strictly isolated in one app, orchestrate group chats, bind per-account IPs, and sync across desktop and mobile.
+**MuseDockLX** is a cross-platform AI multi-account workbench built with Tauri 2 (macOS / Windows / Android / iOS). Keep multiple accounts strictly isolated in one app, orchestrate group chats, bind per-account IPs, and sync across desktop and mobile.
 
 ## 3-Minute Quick Start
 
@@ -127,17 +62,9 @@ If Diehao saves you time, feel free to sponsor a few AI tokens ☕ (free & open 
 
 ## Download & Installation
 
-Download from [GitHub Releases](https://github.com/ldjx7/multi-agent-account-manager/releases) (in-place upgrades keep all accounts):
+## Download & Installation
 
-| Platform | File | Notes |
-| --- | --- | --- |
-| macOS | `account-manager-macos-universal.dmg` | Apple Silicon & Intel (macOS 14+); drag to `/Applications`, run `xattr -rd com.apple.quarantine /Applications/叠号.app` if warned |
-| Windows | `account-manager-windows-x64-setup.exe` | x64 (Win 10 / 11); SmartScreen → More info → Run anyway; WebView2 required |
-| Android | `account-manager-android-universal-release.apk` | Android 7.0+ (16KB page-aligned for Android 15/16); allow unknown apps; SHA-256 verified in-app updates |
-| iOS | `account-manager-ios-unsigned.ipa` | Unsigned iOS 17.0+ IPA (Simplified Chinese prompts); self-sign via Sideloadly / SideStore / AltStore |
-| Browser Extension | `account-manager-browser-extension.zip` | Load unpacked in Chrome / Edge Developer Mode |
-
-> Self-hosted sync server: `ghcr.io/ldjx7/diehao-sync-server:latest` ([`sync-server/`](sync-server)) | [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/ldjx7/multi-agent-account-manager/tree/main/sync-server-cf)
+**MuseDockLX installers have not yet been published or validated.** Watch this repository's [Releases](https://github.com/xlin06434-svg/MuseDockLX/releases). Do not use the upstream Multi-Agent Account Manager installers as MuseDockLX builds.
 
 ## Local Development
 
@@ -155,4 +82,4 @@ cd sync-server-cf && npx wrangler deploy
 ## Credits & License
 
 - References: [qybaihe/botark](https://github.com/qybaihe/botark), [Resinat/Resin](https://github.com/Resinat/Resin).
-- Licensed under [Apache-2.0](LICENSE). Active in [LINUX DO](https://linux.do/). Releases provide both Official builds and pure open-source Community builds (`account-manager-community-*`); see [PRIVACY.md](PRIVACY.md) for build differences, outbound requests, and SHA-256 verification.
+- Licensed under [Apache-2.0](LICENSE). MuseDockLX is an independent modification of [ldjx7/multi-agent-account-manager](https://github.com/ldjx7/multi-agent-account-manager); upstream license, applicable copyright notices, attribution, and third-party notices are retained.
