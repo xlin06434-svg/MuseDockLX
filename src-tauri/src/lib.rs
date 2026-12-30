@@ -159,6 +159,7 @@ async fn rename_account(
       proxy_relay_url.as_deref(),
       proxy_skip_system_proxy,
       group_name.as_deref(),
+       note.as_deref(),
     )
     .await
 }
