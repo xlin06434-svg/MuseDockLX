@@ -5008,7 +5008,7 @@ mod tests {
     assert_eq!(store.accounts[0].note.as_deref(), Some("Main Muse account"));
 
     let encoded = serde_json::to_value(&store.accounts[0]).expect("serialize account note");
-    let decoded: super::super::AccountRecord =
+    let decoded: super::AccountRecord =
       serde_json::from_value(encoded).expect("deserialize account note");
     assert_eq!(decoded.note.as_deref(), Some("Main Muse account"));
   }
