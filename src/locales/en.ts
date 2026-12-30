@@ -2173,6 +2173,8 @@ export const english: Record<string, string> = {
   "账号分组（可选，留空为未分组）": "Account Group (optional, blank = ungrouped)",
   "批量默认分组（可选）": "Default Group for Batch Import (optional)",
   "例如：主力号、工作、客户 A": "e.g. Main, Work, Client A",
+  "账号备注（仅用于自己识别，不影响登录）": "Account note (for your reference only; does not affect sign-in)",
+  "例如：主账号、备用账号或用途说明": "e.g. Primary account, backup account, or purpose",
   "管理分组": "Groups",
   "账号分组管理": "Manage Account Groups",
   "已有分组": "Existing Groups",
