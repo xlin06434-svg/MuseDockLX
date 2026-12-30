@@ -215,7 +215,7 @@ jobs:
           size_mb=$((stage_mb * 2 + 128))
           ok=0
           for attempt in 1 2 3 4 5; do
-            if hdiutil create -volname "叠号" -srcfolder "$dmg_stage" -size "${size_mb}m" -fs HFS+ -ov -format UDZO "$dmg_out"; then
+            if hdiutil create -volname "MuseDockLX" -srcfolder "$dmg_stage" -size "${size_mb}m" -fs HFS+ -ov -format UDZO "$dmg_out"; then
               ok=1
               break
             fi
@@ -372,7 +372,7 @@ jobs:
           size_mb=$((stage_mb * 2 + 128))
           ok=0
           for attempt in 1 2 3 4 5; do
-            if hdiutil create -volname "叠号社区版" -srcfolder "$dmg_stage" -size "${size_mb}m" -fs HFS+ -ov -format UDZO "$dmg_out"; then
+            if hdiutil create -volname "MuseDockLX 社区版" -srcfolder "$dmg_stage" -size "${size_mb}m" -fs HFS+ -ov -format UDZO "$dmg_out"; then
               ok=1
               break
             fi
@@ -479,7 +479,7 @@ jobs:
           for key in ("app_name", "main_activity_title"):
               txt = re.sub(
                   rf'(<string name="{key}">)[^<]*(</string>)',
-                  r'\1Diehao\2',
+                  r'\1MuseDockLX\2',
                   txt,
               )
           en_strings.write_text(txt, encoding="utf-8")
@@ -489,7 +489,7 @@ jobs:
           for key in ("app_name", "main_activity_title"):
               zh_txt = re.sub(
                   rf'(<string name="{key}">)[^<]*(</string>)',
-                  r'\1叠号\2',
+                  r'\1MuseDockLX\2',
                   zh_txt,
               )
           (zh_dir / "strings.xml").write_text(zh_txt, encoding="utf-8")
@@ -749,7 +749,7 @@ jobs:
           for key in ("app_name", "main_activity_title"):
               txt = re.sub(
                   rf'(<string name="{key}">)[^<]*(</string>)',
-                  r'\1Diehao\2',
+                  r'\1MuseDockLX\2',
                   txt,
               )
           en_strings.write_text(txt, encoding="utf-8")
@@ -759,7 +759,7 @@ jobs:
           for key in ("app_name", "main_activity_title"):
               zh_txt = re.sub(
                   rf'(<string name="{key}">)[^<]*(</string>)',
-                  r'\1叠号\2',
+                  r'\1MuseDockLX\2',
                   zh_txt,
               )
           (zh_dir / "strings.xml").write_text(zh_txt, encoding="utf-8")
@@ -1178,7 +1178,7 @@ jobs:
             echo "## 版本说明与可验证性"
             echo "- **源码提交**：\`${GITHUB_SHA}\`"
             echo "- **官方版（本页面 \`account-manager-*\`）**：包含官方私有扩展（Pro 功能）与官方服务地址配置；匿名使用统计默认开启（可在设置中随时关闭，使用每日轮换匿名 ID，不携带云账号 Token）。"
-            echo "- **社区版（独立发布页）**：为避免客户端误更新覆盖，纯开源社区版安装包将单独发布至 [叠号社区版 ${ctag}](https://github.com/${GITHUB_REPOSITORY}/releases/tag/${ctag})。"
+            echo "- **社区版（独立发布页）**：为避免客户端误更新覆盖，纯开源社区版安装包将单独发布至 [MuseDockLX 社区版 ${ctag}](https://github.com/${GITHUB_REPOSITORY}/releases/tag/${ctag})。"
             echo "- **校验文件**：\`SHA256SUMS.txt\`；网络请求与隐私清单见仓库 \`PRIVACY.md\`。"
           } > "$pub_dir/release-notes.txt"
       - name: Create or update official GitHub Release
@@ -1200,7 +1200,7 @@ jobs:
           )
           if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
             gh release upload "$RELEASE_TAG" "${files[@]}" --clobber
-            gh release edit "$RELEASE_TAG" --title "叠号 $RELEASE_TAG" --notes-file "$pub_dir/release-notes.txt" --latest
+            gh release edit "$RELEASE_TAG" --title "MuseDockLX $RELEASE_TAG" --notes-file "$pub_dir/release-notes.txt" --latest
           else
             extra_args=()
             if [ "${{ github.ref_type }}" != "tag" ]; then
@@ -1209,7 +1209,7 @@ jobs:
             gh release create "$RELEASE_TAG" "${files[@]}" \
               "${extra_args[@]}" \
               --latest \
-              --title "叠号 $RELEASE_TAG" \
+              --title "MuseDockLX $RELEASE_TAG" \
               --notes-file "$pub_dir/release-notes.txt"
           fi
 
@@ -1354,10 +1354,10 @@ jobs:
           {
             printf '%s\n' "$notes"
             echo ""
-            echo "## 叠号社区版（纯开源构建）"
+            echo "## MuseDockLX 社区版（纯开源构建）"
             echo "- **源码提交**：\`${GITHUB_SHA}\`"
             echo "- 仅由公开仓库源码构建，**不注入**任何私有扩展，**不配置**官方服务地址（无官方遥测、无官方热更、无公告/赞助商接口）。"
-            echo "- 官方版请前往 [叠号 ${tag}](https://github.com/${GITHUB_REPOSITORY}/releases/tag/${tag}) 下载。"
+            echo "- 官方版请前往 [MuseDockLX ${tag}](https://github.com/${GITHUB_REPOSITORY}/releases/tag/${tag}) 下载。"
             echo "- **校验文件**：\`SHA256SUMS-community.txt\`；网络请求与隐私清单见仓库 \`PRIVACY.md\`。"
           } > "$cpub_dir/release-notes-community.txt"
       - name: Create or update community GitHub Release
@@ -1377,12 +1377,12 @@ jobs:
           )
           if gh release view "$COMMUNITY_RELEASE_TAG" >/dev/null 2>&1; then
             gh release upload "$COMMUNITY_RELEASE_TAG" "${cfiles[@]}" --clobber
-            gh release edit "$COMMUNITY_RELEASE_TAG" --title "叠号社区版 $RELEASE_TAG" --notes-file "$cpub_dir/release-notes-community.txt" --latest=false
+            gh release edit "$COMMUNITY_RELEASE_TAG" --title "MuseDockLX 社区版 $RELEASE_TAG" --notes-file "$cpub_dir/release-notes-community.txt" --latest=false
           else
             gh release create "$COMMUNITY_RELEASE_TAG" "${cfiles[@]}" \
               --target "$GITHUB_SHA" \
               --latest=false \
-              --title "叠号社区版 $RELEASE_TAG" \
+              --title "MuseDockLX 社区版 $RELEASE_TAG" \
               --notes-file "$cpub_dir/release-notes-community.txt"
           fi
           gh release upload "$RELEASE_TAG" "$cpub_dir/latest-community.json" --clobber
