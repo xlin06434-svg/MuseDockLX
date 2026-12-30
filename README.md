@@ -14,7 +14,7 @@
 
 ## 3 分钟快速开始
 
-1. **装好打开**：当前仓库尚未发布经过验证的 MuseDockLX 安装包；请勿使用上游项目的旧版安装包代替。macOS 若提示“已损坏”，拖进「应用程序」后执行 `xattr -rd com.apple.quarantine /Applications/叠号.app`；Windows 弹窗点「更多信息 → 仍要运行」。
+1. **装好打开**：当前仓库尚未发布经过验证的 MuseDockLX 安装包；请勿使用上游项目的旧版安装包代替。macOS 若提示“已损坏”，拖进「应用程序」后执行 `xattr -rd com.apple.quarantine /Applications/MuseDockLX.app`；Windows 弹窗点「更多信息 → 仍要运行」。
 2. **添加第一个号**：左侧选平台 → 点右上角 **「+ 新增」** 登录。若 Google 登录被拦，在 Chrome 登录好后导出 Cookie 粘贴导入即可。
 3. **按需再开进阶**：号多怕串 IP → 用内置 **代理池**；想在手机上用 → **扫码同步**；想让几个 AI 一起干活 → **拉群**。
 
