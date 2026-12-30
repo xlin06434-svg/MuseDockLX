@@ -61,8 +61,6 @@
 
 ## Download & Installation
 
-## Download & Installation
-
 **MuseDockLX installers have not yet been published or validated.** Watch this repository's [Releases](https://github.com/xlin06434-svg/MuseDockLX/releases). Do not use the upstream Multi-Agent Account Manager installers as MuseDockLX builds.
 
 ## Local Development
