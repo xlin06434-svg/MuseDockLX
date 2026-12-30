@@ -31658,6 +31658,7 @@ function bindEvents(state: ManagerSnapshot, provider: ProviderInfo): void {
           proxyPoolNodeIdDraft: acc.proxyPoolNodeId ?? "",
           timezoneDraft: acc.timezone ?? "",
           groupDraft: acc.groupName ?? "",
+          noteDraft: acc.note ?? "",
           cookieDraft: "",
           lightweightChat: Boolean(acc.lightweightChat),
           pluginSettingsDraft: {},
@@ -35260,6 +35261,7 @@ function bindEvents(state: ManagerSnapshot, provider: ProviderInfo): void {
             proxyRelayUrl,
             proxySkipSystemProxy,
             groupName: normalizeAccountGroupName(currentModal.groupDraft),
+           note: currentModal.noteDraft ?? "",
           });
         if (
           saved &&
